@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Lovelle, To Mummy</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #f3e8ff);
+    font-family: Arial;
+    overflow: hidden;
+}
+
+/* CARD CONTAINER */
+.card {
+    width: 320px;
+    height: 420px;
+    perspective: 1000px;
+    position: relative;
+}
+
+/* INNER FLIP */
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+/* FLIP ON CLICK */
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FRONT + BACK */
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* FRONT */
+.front {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.front h1 {
+    color: #b04acb;
+    font-size: 22px;
+}
+
+/* BACK */
+.back {
+    background: white;
+    transform: rotateY(180deg);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* IMAGE */
+.back img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* MESSAGE */
+.message {
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* CONFETTI FLOWERS */
+.flower {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    animation: fall 2.5s linear forwards;
+}
+
+/* animation */
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(500px) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="flipCard(this); createFlowers();">
+
+    <div class="card-inner">
+
+        <!-- FRONT -->
+        <div class="face front">
+            <h1>💖 Happy Mother's Day 💖</h1>
+            <p>Tap to open</p>
+        </div>
+
+        <!-- BACK -->
+        <div class="face back">
+            <img src="pic.jpg.jpeg">
+            <div class="message">
+                Dear Mummy,<br><br>
+                Thank you for everything you do for me, always giving me the best and never giving up on the family. I hope that you're always happy and healthy!<br>
+                I love u 5ever ❤️
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function flipCard(card) {
+    card.classList.toggle("flipped");
+}
+
+function createFlowers() {
+    for (let i = 0; i < 15; i++) {
+        let flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = "🌸";
+
+        flower.style.left = Math.random() * window.innerWidth + "px";
+        flower.style.top = "-50px";
+
+        flower.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 2500);
+    }
+}
+</script>
+
+</body>
+</html>
